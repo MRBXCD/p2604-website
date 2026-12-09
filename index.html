@@ -99,7 +99,7 @@ vehicle's cameras.</p>
 
 <section id="pipeline"><p class="kicker">Method</p>
 <h2 class="h2">Pipeline</h2>
-<div class="figure-card"><button class="figure-open" type="button" data-figure-title="The CrashRecast pipeline" aria-label="Enlarge the pipeline figure"><img src="static/images/pipeline.svg?v=3" width="1200" height="588" loading="lazy" decoding="async" alt="The five-stage CrashRecast pipeline: street-level panoramas are cleared of vehicles and given metric depth; the accident report is turned into two vehicle trajectories in traffic simulation; an image generator synthesises views along both trajectories at vehicle camera height; the street is reconstructed as 3D Gaussians with depth supervision; two vehicles are inserted, rendered from each vehicle's six cameras and harmonised."></button></div>
+<div class="figure-card"><button class="figure-open" type="button" data-figure-title="The CrashRecast pipeline" aria-label="Enlarge the pipeline figure"><img src="static/images/pipeline.svg?v=4" width="1280" height="560" loading="lazy" decoding="async" alt="CrashRecast pipeline: a crash report gives the crash location and the vehicles' pre-crash motion; street-view images of the location are cleaned of vehicles, densified and reconstructed as 3D Gaussians; two vehicle models are then driven along the estimated trajectories to form a 4D digital twin that is rendered from a third-person view and from the vehicles' cameras."></button></div>
 </section>
 
 <!-- Interactive viewer: static/js/viewer.js reads static/data/scenes.json and builds everything inside #vx. -->
