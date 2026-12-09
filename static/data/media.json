@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "hero": {
+    "video": "static/videos/hero.mp4",
+    "poster": "static/images/posters/hero.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "Overview: street-view panoramas of a crash site, the same views with vehicles removed, a drive through the rebuilt 3D street, and three re-enacted crashes seen from the vehicles' six cameras."
+  },
+  "crashes": [
+    {
+      "slug": "diamond",
+      "name": "Los Angeles, CA",
+      "crash_type": "Mid-block U-turn struck by the following car",
+      "featured": true,
+      "note": "",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/diamond_a.mp4",
+          "poster": "static/images/posters/crash/diamond_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Honda Civic that stops and starts a slow left U-turn, over the six seconds before it collides with Vehicle B (Tesla Model Y) in Los Angeles."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/diamond_b.mp4",
+          "poster": "static/images/posters/crash/diamond_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Tesla Model Y that pulls away from behind and strikes Vehicle A's rear-left corner, over the six seconds before it collides with Vehicle A (Honda Civic) in Los Angeles."
+        }
+      ]
+    },
+    {
+      "slug": "grandville",
+      "name": "Grandville, MI",
+      "crash_type": "Rear-end in the same lane",
+      "featured": true,
+      "note": "",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/grandville_a.mp4",
+          "poster": "static/images/posters/crash/grandville_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Honda Civic that slows to a stop, over the six seconds before it collides with Vehicle B (Tesla Model Y) in Grandville."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/grandville_b.mp4",
+          "poster": "static/images/posters/crash/grandville_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Tesla Model Y that follows and fails to stop in time, over the six seconds before it collides with Vehicle A (Honda Civic) in Grandville."
+        }
+      ]
+    },
+    {
+      "slug": "auburn-hills",
+      "name": "Auburn Hills, MI",
+      "crash_type": "Angle collision at an intersection",
+      "featured": true,
+      "note": "",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/auburn-hills_a.mp4",
+          "poster": "static/images/posters/crash/auburn-hills_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Tesla Model Y that drives straight through the intersection, over the six seconds before it collides with Vehicle B (Honda Civic) in Auburn Hills."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/auburn-hills_b.mp4",
+          "poster": "static/images/posters/crash/auburn-hills_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Honda Civic that enters the intersection from the side road, over the six seconds before it collides with Vehicle A (Tesla Model Y) in Auburn Hills."
+        }
+      ]
+    },
+    {
+      "slug": "bay-city",
+      "name": "Bay City, MI",
+      "crash_type": "Head-on collision after crossing the centre line",
+      "featured": true,
+      "note": "",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/bay-city_a.mp4",
+          "poster": "static/images/posters/crash/bay-city_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Honda Civic that drives straight in its lane, over the six seconds before it collides with Vehicle B (Tesla Model Y) in Bay City."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/bay-city_b.mp4",
+          "poster": "static/images/posters/crash/bay-city_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Tesla Model Y that crosses the centre line into Vehicle A's path, over the six seconds before it collides with Vehicle A (Honda Civic) in Bay City."
+        }
+      ]
+    },
+    {
+      "slug": "venice",
+      "name": "Los Angeles, CA",
+      "crash_type": "Unprotected left turn across oncoming traffic",
+      "featured": true,
+      "note": "",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/venice_a.mp4",
+          "poster": "static/images/posters/crash/venice_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Tesla Model Y that drives straight through the intersection, over the six seconds before it collides with Vehicle B (Honda Civic) in Los Angeles."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/venice_b.mp4",
+          "poster": "static/images/posters/crash/venice_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Honda Civic that turns left across Vehicle A's path, over the six seconds before it collides with Vehicle A (Tesla Model Y) in Los Angeles."
+        }
+      ]
+    },
+    {
+      "slug": "dearborn",
+      "name": "Dearborn, MI",
+      "crash_type": "Angle collision at an intersection",
+      "featured": true,
+      "note": "",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/dearborn_a.mp4",
+          "poster": "static/images/posters/crash/dearborn_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Honda Civic that drives straight through the intersection, over the six seconds before it collides with Vehicle B (Tesla Model Y) in Dearborn."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/dearborn_b.mp4",
+          "poster": "static/images/posters/crash/dearborn_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Tesla Model Y that enters the intersection from Vehicle A's left, over the six seconds before it collides with Vehicle A (Honda Civic) in Dearborn."
+        }
+      ]
+    },
+    {
+      "slug": "portage",
+      "name": "Portage, MI",
+      "crash_type": "Rear-end in the same lane",
+      "featured": true,
+      "note": "",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/portage_a.mp4",
+          "poster": "static/images/posters/crash/portage_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Honda Civic that slows to a stop, over the six seconds before it collides with Vehicle B (Tesla Model Y) in Portage."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/portage_b.mp4",
+          "poster": "static/images/posters/crash/portage_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Tesla Model Y that follows and fails to stop in time, over the six seconds before it collides with Vehicle A (Honda Civic) in Portage."
+        }
+      ]
+    },
+    {
+      "slug": "iron-mountain",
+      "name": "Iron Mountain, MI",
+      "crash_type": "Turning car struck at an intersection",
+      "featured": false,
+      "note": "Near impact, haze in the reconstruction washes out part of Vehicle B's side views.",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/iron-mountain_a.mp4",
+          "poster": "static/images/posters/crash/iron-mountain_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Tesla Model Y that turns at the intersection, over the six seconds before it collides with Vehicle B (Honda Civic) in Iron Mountain."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/iron-mountain_b.mp4",
+          "poster": "static/images/posters/crash/iron-mountain_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Honda Civic that enters the intersection from the cross street, over the six seconds before it collides with Vehicle A (Tesla Model Y) in Iron Mountain."
+        }
+      ]
+    },
+    {
+      "slug": "traverse-city",
+      "name": "Traverse City, MI",
+      "crash_type": "Angle collision at an intersection",
+      "featured": false,
+      "note": "Side and rear views are blurry, with floating artefacts, along this tree-lined street.",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/traverse-city_a.mp4",
+          "poster": "static/images/posters/crash/traverse-city_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Honda Civic that drives straight through the intersection, over the six seconds before it collides with Vehicle B (Tesla Model Y) in Traverse City."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/traverse-city_b.mp4",
+          "poster": "static/images/posters/crash/traverse-city_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Tesla Model Y that enters the intersection from the cross street, over the six seconds before it collides with Vehicle A (Honda Civic) in Traverse City."
+        }
+      ]
+    },
+    {
+      "slug": "detroit",
+      "name": "Detroit, MI",
+      "crash_type": "Angle collision at an intersection",
+      "featured": false,
+      "note": "Vehicle B's views are blurred and colour-shifted: the street imagery covers its approach only sparsely.",
+      "clips": [
+        {
+          "id": "a",
+          "label": "Vehicle A · six cameras",
+          "video": "static/videos/crash/detroit_a.mp4",
+          "poster": "static/images/posters/crash/detroit_a.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle A, a Honda Civic that drives straight through the intersection, over the six seconds before it collides with Vehicle B (Tesla Model Y) in Detroit."
+        },
+        {
+          "id": "b",
+          "label": "Vehicle B · six cameras",
+          "video": "static/videos/crash/detroit_b.mp4",
+          "poster": "static/images/posters/crash/detroit_b.jpg",
+          "width": 1920,
+          "height": 720,
+          "duration": 7.1,
+          "alt": "Six camera views from Vehicle B, a Tesla Model Y that enters the intersection from Vehicle A's right, over the six seconds before it collides with Vehicle A (Honda Civic) in Detroit."
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "removal",
+      "title": "Vehicle removal",
+      "caption": "Top: street-view frames as captured. Bottom: the same frames after parked and moving vehicles are removed; only the vehicle regions are replaced, the rest is the original photo.",
+      "video": "static/videos/stages/removal.mp4",
+      "poster": "static/images/posters/stages/removal.jpg",
+      "width": 1920,
+      "height": 720,
+      "duration": 16.2,
+      "alt": "Street-view camera frames from Los Angeles with traffic and parked cars (top row) and the same frames with every vehicle removed (bottom row)."
+    },
+    {
+      "id": "infill",
+      "title": "Crash-zone view infill",
+      "caption": "Top: views from a real panorama, captured about 2.5 m above the road. Bottom: views generated at the same spot from the 1.5 m height of the inserted cars' cameras, a viewpoint the panoramas never saw.",
+      "video": "static/videos/stages/infill.mp4",
+      "poster": "static/images/posters/stages/infill.jpg",
+      "width": 1920,
+      "height": 720,
+      "duration": 16.5,
+      "alt": "Real panorama views of a Los Angeles street (top) compared with generated views of the same spot from a lower, car-mounted camera height (bottom)."
+    },
+    {
+      "id": "depth",
+      "title": "Depth-supervised reconstruction",
+      "caption": "The same two inserted cars seen from a roadside viewpoint. Without depth supervision (left), a semi-transparent grey layer above the road wraps the cars' lower halves in haze; with depth supervision (right) it is gone.",
+      "video": "static/videos/stages/depth.mp4",
+      "poster": "static/images/posters/stages/depth.jpg",
+      "width": 1920,
+      "height": 540,
+      "duration": 13.1,
+      "alt": "Side-by-side roadside renders of two inserted cars: hazy around the wheels without depth supervision, clean with depth supervision."
+    },
+    {
+      "id": "insert",
+      "title": "Vehicle insertion and harmonisation",
+      "caption": "Vehicle B's front camera as it closes on the car ahead. Left: the raw render, with floating artefacts and a pasted-in look. Right: after Harmonizer, which relights and blends the whole frame.",
+      "video": "static/videos/stages/insert.mp4",
+      "poster": "static/images/posters/stages/insert.jpg",
+      "width": 1920,
+      "height": 540,
+      "duration": 7.1,
+      "alt": "Side-by-side front-camera view behind a braking car: the raw inserted render with background artefacts, and the cleaner harmonised version."
+    }
+  ]
+}

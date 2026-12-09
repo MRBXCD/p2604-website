@@ -3,45 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PROJECT TITLE. It appears in four places in this file: <title>, og:title, the <h1> in the header and the
+     BibTeX entry at the bottom. Search for "Agentic Crash Reconstruction" to change all four. -->
 <title>CrashRecast: Agentic Crash Reconstruction from Accident Reports via World Models</title>
-<meta name="description" content="CrashRecast rebuilds the street where a real crash happened as a 3D Gaussian scene from street-level imagery and re-enacts the crash in it.">
+<meta name="description" content="CrashRecast reconstructs real crashes from accident reports: from the crash location, the two vehicles' pre-crash trajectories and vehicle types, and street-level panoramas of that location, an automatically orchestrated pipeline builds a 3D Gaussian scene of the real street in which both vehicles re-enact the crash, renderable from any vehicle's cameras.">
 <meta name="theme-color" content="#f5f1ea">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="CrashRecast: Agentic Crash Reconstruction from Accident Reports via World Models">
-<meta property="og:description" content="From a crash record and street-level imagery to a 3D Gaussian scene of the real street, with both vehicles re-enacting the crash.">
+<meta property="og:description" content="From an accident report and street-level panoramas to a 3D Gaussian scene of the real street, with both vehicles re-enacting the crash.">
+<!-- Social previews need an absolute URL here; update it if the site moves. -->
+<meta property="og:image" content="https://mrbxcd.github.io/p2604-website/static/images/posters/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
 <link rel="preload" href="static/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="static/fonts/ebgaramond-600.woff2" as="font" type="font/woff2" crossorigin>
-<!-- All assets are local; every URL is relative so the page works from a sub-path. -->
-<link rel="stylesheet" href="static/css/site.css?v=1">
-<script defer src="static/js/index.js?v=1"></script>
+<!-- All assets are local and every URL is relative, so the page works from a sub-path and offline.
+     Bump ?v= after editing a JS/CSS file so browsers drop their cached copy. -->
+<link rel="stylesheet" href="static/css/site.css?v=3">
+<script defer src="static/js/index.js?v=2"></script>
+<script defer src="static/js/gallery.js?v=3"></script>
+<!-- The 3D viewer loads three.js and Spark (vendored under static/js/vendor) only when a visitor asks for a scene. -->
+<script type="importmap">
+{ "imports": {
+  "three": "./static/js/vendor/three/three.module.js",
+  "three/addons/": "./static/js/vendor/three/addons/",
+  "@sparkjsdev/spark": "./static/js/vendor/spark/spark.module.min.js"
+} }
+</script>
+<script type="module" src="static/js/viewer.js?v=8"></script>
 </head>
 <body>
+<!-- Icon sprite: small inline SVG icons used as <svg class="ic"><use href="#i-..."/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+</svg>
 <div class="page" id="top">
 
 <header class="hdr">
   <h1 class="title"><span class="bn">Crash</span><span class="br">Recast</span>: Agentic Crash Reconstruction from Accident Reports via World Models</h1>
-  <!-- Author block: replace the line below with
-       <p class="authors"><span><a href="...">Name</a><sup>1*</sup></span>, ...</p>
-       <p class="affs"><span><sup>1</sup>Affiliation</span> ...</p>
-       <p class="eq"><span><sup>*</sup>Equal contribution</span></p> -->
-  <p class="authors">Authors to be announced</p>
+  <!-- AUTHORS: replace the "Authors to be announced" line with the real block, e.g.
+  <p class="authors"><span><a href="https://example.org/" target="_blank" rel="noopener">First Author</a><sup>1*</sup></span>, <span>Second Author<sup>1</sup></span></p>
+  <p class="affs"><span><sup>1</sup>Affiliation One</span> <span><sup>2</sup>Affiliation Two</span></p>
+  <p class="eq"><span><sup>*</sup>Equal contribution</span><span><sup>&dagger;</sup>Corresponding author</span></p>
+  -->
+  <p class="authors tba">Authors to be announced</p>
   <div class="btns">
-    <span class="btn off" title="Coming soon">Paper (soon)</span>
-    <span class="btn off" title="Coming soon">Code (soon)</span>
-    <a class="btn" href="#viewer">Explore in 3D</a>
-    <a class="btn" href="#gallery">Crash gallery</a>
+    <!-- PAPER / CODE: when available, turn each <span class="btn off"> into
+         <a class="btn" href="..." target="_blank" rel="noopener"> and drop "(soon)". -->
+    <span class="btn off" title="Coming soon" aria-disabled="true"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Paper (soon)</span>
+    <span class="btn off" title="Coming soon" aria-disabled="true"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>Code (soon)</span>
+    <a class="btn" href="#viewer"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg>Explore in 3D</a>
+    <a class="btn" href="#gallery"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Crash gallery</a>
   </div>
 </header>
 
-<!-- Teaser video goes here -->
-<div class="frame vw">
-  <div class="ph wide"><b>Overview video</b><span>Coming soon</span></div>
+<!-- Teaser video: filled in by static/js/gallery.js from static/data/media.json ("hero"). -->
+<div class="frame vw" id="hero">
+  <div class="soon video"><b>Overview video</b><span>Coming soon</span></div>
+  <div class="ld" aria-hidden="true"><i></i></div>
 </div>
 
 <div class="cols">
 <nav aria-label="Sections">
-  <button class="navt" aria-expanded="false" aria-controls="navp"><span class="navt-l">Overview</span></button>
+  <button class="navt" aria-expanded="false" aria-controls="navp"><span class="navt-l">Overview</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
   <div class="navp" id="navp">
     <ul class="nl">
       <li class="dot" aria-hidden="true"></li>
@@ -58,67 +90,123 @@
 <main id="main">
 
 <section id="overview"><p class="kicker">Overview</p>
-<h2 class="h2">From a crash record to a street you can drive through</h2>
-<p class="muted sl"><span class="bn">Crash</span><span class="br">Recast</span> rebuilds the street where a real crash happened as a
-3D Gaussian scene from street-level imagery, and re-enacts the crash in it with both vehicles, viewable from
-any camera.</p>
+<h2 class="h2">A real crash, re-enacted on the street where it happened.</h2>
+<p class="muted sl"><span class="bn">Crash</span><span class="br">Recast</span> starts from an accident report &mdash;
+the crash location, the pre-crash trajectories of the two vehicles and their vehicle types &mdash; and street-level
+panoramas of that location. An automatically orchestrated pipeline, in which a generative world model synthesises the
+viewpoints the panoramas miss and a generative harmonisation model blends in the inserted vehicles, returns a 3D Gaussian
+scene of the real street in which both vehicles re-enact the crash, renderable from any vehicle's cameras.</p>
+<!-- Foldable: <details open> keeps it visible on load; drop "open" to have the page start collapsed. -->
 <details class="fold" open>
-  <summary>Abstract</summary>
-  <div class="ph"><b>Abstract</b><span>Coming soon</span></div>
+  <summary>Abstract <svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+  <p class="body-text">Accident reports describe where two vehicles collided and how they moved before the impact, but not
+  what the street looked like from inside those vehicles. <span class="bn">Crash</span><span class="br">Recast</span> turns
+  such a report into a scene that can be rendered from the vehicles' own cameras, in five stages. Street-level panoramas of the crash
+  location are cut into pinhole views, parked and moving vehicles are removed with an image-editing model, and metric depth
+  and an initial point cloud are estimated with MapAnything. The crash is replayed in traffic simulation (TeraSim / SUMO)
+  to obtain two six-second trajectories that end at first contact. Because the panoramas were captured about 2.5&nbsp;m
+  above the road and roughly 10&nbsp;m apart, while a car's cameras sit about 1.5&nbsp;m high, a pose-conditioned image
+  generator (World Labs Atlas / Marble&nbsp;2) synthesises additional views at that height along both trajectories:
+  14 stations with six cameras each, 84 views per scene. Real and synthesised frames are reconstructed into 3D Gaussians
+  with NVIDIA NuRec (3DGUT) under depth supervision, which suppresses a semi-transparent haze layer that otherwise forms
+  above the road. Two vehicle assets are then inserted along the planned trajectories, each vehicle's six surround
+  cameras are rendered, and a harmonisation model relights and blends the inserted vehicles into the frames. The pipeline
+  has been applied to ten crash locations in California and Michigan.</p>
 </details>
 </section>
 
 <section id="pipeline"><p class="kicker">Method</p>
-<h2 class="h2">Pipeline</h2>
-<p class="muted sl">Five stages: vehicle removal and depth, crash trajectory planning, crash-zone view infill,
-depth-supervised reconstruction, vehicle insertion and harmonisation.</p>
-<div class="ph wide"><b>Pipeline figure</b><span>Coming soon</span></div>
-<div class="ph-grid" style="margin-top:14px">
-  <div class="ph"><b>1 · Input and vehicle removal</b></div>
-  <div class="ph"><b>2 · Crash trajectory planning</b></div>
-  <div class="ph"><b>3 · Crash-zone view infill</b></div>
-  <div class="ph"><b>4 · Depth-supervised reconstruction</b></div>
-  <div class="ph"><b>5 · Vehicle insertion and harmonisation</b></div>
+<h2 class="h2">Five stages from an accident report to a rendered scene</h2>
+<p class="muted sl">Street-level imagery provides the appearance of the street; the accident report provides the motion.
+Generated views fill in the viewpoints the imagery does not cover, and the reconstruction ties both together.</p>
+<div class="figure-card"><button class="figure-open" type="button" data-figure-title="The CrashRecast pipeline" aria-label="Enlarge the pipeline figure"><img src="static/images/pipeline.svg?v=3" width="1200" height="588" loading="lazy" decoding="async" alt="The five-stage CrashRecast pipeline: street-level panoramas are cleared of vehicles and given metric depth; the accident report is turned into two vehicle trajectories in traffic simulation; an image generator synthesises views along both trajectories at vehicle camera height; the street is reconstructed as 3D Gaussians with depth supervision; two vehicles are inserted, rendered from each vehicle's six cameras and harmonised."></button></div>
+<p class="figure-caption"><b>The CrashRecast pipeline.</b> Thumbnails and the bird's-eye inset come from the Los Angeles
+scene (an unprotected left turn across oncoming traffic); diamonds in the inset mark the stations where views are
+synthesised. Click the figure to enlarge it. Street-level imagery &copy; Google.</p>
+
+<div class="stages">
+  <div class="stage" style="--c:#3a6db0">
+    <h3 class="stage-head"><b>1</b>Input and vehicle removal</h3>
+    <dl><dt>In</dt><dd>Street-level panoramas along both vehicles' approach, each cut into six pinhole views.</dd>
+    <dt>Does</dt><dd>Removes parked and moving vehicles with an image-editing model; estimates metric depth with MapAnything.</dd>
+    <dt>Out</dt><dd>Vehicle-free frames, per-frame depth and an initial point cloud.</dd></dl>
+  </div>
+  <div class="stage" style="--c:#b0601a">
+    <h3 class="stage-head"><b>2</b>Crash trajectory planning</h3>
+    <dl><dt>In</dt><dd>From the accident report: the crash location, the two vehicles' pre-crash paths and their vehicle types.</dd>
+    <dt>Does</dt><dd>Replays the crash in traffic simulation (TeraSim / SUMO) on the local road network.</dd>
+    <dt>Out</dt><dd>Two trajectories of 6&nbsp;s that end at first contact (t&nbsp;=&nbsp;0).</dd></dl>
+  </div>
+  <div class="stage" style="--c:#6a55b0">
+    <h3 class="stage-head"><b>3</b>Crash-zone view infill</h3>
+    <dl><dt>In</dt><dd>Nearby real frames as context; target camera poses at 1.5&nbsp;m height along both trajectories.</dd>
+    <dt>Does</dt><dd>A pose-conditioned image generator (World Labs Atlas / Marble&nbsp;2) synthesises each target view.</dd>
+    <dt>Out</dt><dd>84 synthesised views with depth: 14 stations &times; 6 cameras.</dd></dl>
+  </div>
+  <div class="stage" style="--c:#2c7d5a">
+    <h3 class="stage-head"><b>4</b>Depth-supervised reconstruction</h3>
+    <dl><dt>In</dt><dd>Real and synthesised frames, their depth, the initial point cloud.</dd>
+    <dt>Does</dt><dd>Optimises 3D Gaussians with NVIDIA NuRec (3DGUT) for 30k steps; the depth loss suppresses a semi-transparent haze layer above the road.</dd>
+    <dt>Out</dt><dd>A vehicle-free 3D Gaussian scene of the street.</dd></dl>
+  </div>
+  <div class="stage" style="--c:#b0427a">
+    <h3 class="stage-head"><b>5</b>Vehicle insertion and harmonisation</h3>
+    <dl><dt>In</dt><dd>The scene, the two trajectories and two vehicle assets (Tesla Model&nbsp;Y, Honda Civic).</dd>
+    <dt>Does</dt><dd>Inserts the vehicles along their trajectories, renders each vehicle's six surround cameras, then relights and blends them with Harmonizer.</dd>
+    <dt>Out</dt><dd>A six-camera video of the crash from each vehicle.</dd></dl>
+  </div>
 </div>
 </section>
 
+<!-- Interactive viewer: static/js/viewer.js reads static/data/scenes.json and builds everything inside #vx. -->
 <section id="viewer"><p class="kicker">Interactive</p>
-<h2 class="h2">Explore the reconstructed scenes in 3D</h2>
-<p class="muted sl">Orbit each rebuilt street in the browser, with the two vehicles placed at the moment of impact.</p>
-<div class="chips" aria-hidden="true">
-  <span class="chip on">Scene 1</span><span class="chip">Scene 2</span><span class="chip">Scene 3</span><span class="chip">&hellip;</span>
+<h2 class="h2">Explore in 3D</h2>
+<p class="muted sl">Each reconstructed street as a Gaussian splat, centred on the impact point. A scene is a download of
+several megabytes and is only fetched when you ask for it.</p>
+<div class="vx" id="vx">
+  <div class="chips" id="vx-chips" role="group" aria-label="Scene"></div>
+  <div class="soon" id="vx-soon"><b>Interactive 3D scenes</b><span>Coming soon</span></div>
 </div>
-<div class="ph wide tall"><b>Interactive Gaussian-splat viewer</b><span>Coming soon</span></div>
 </section>
 
+<!-- Crash gallery: static/js/gallery.js reads static/data/media.json ("crashes"). -->
 <section id="gallery"><p class="kicker">Results</p>
 <h2 class="h2">Crash gallery</h2>
-<p class="muted sl">Each crash re-enacted in its reconstructed scene, seen from the six cameras of either vehicle.</p>
-<div class="chips" aria-hidden="true">
-  <span class="chip on">Scene 1</span><span class="chip">Scene 2</span><span class="chip">Scene 3</span><span class="chip">&hellip;</span>
+<p class="muted sl">Each crash re-enacted in its reconstructed street, seen through the six surround cameras of either
+vehicle. Clips end at first contact.</p>
+<div id="gal">
+  <div class="soon"><b>Crash videos</b><span>Coming soon</span></div>
 </div>
-<div class="ph wide"><b>Six-camera crash video</b><span>Coming soon</span></div>
 </section>
 
+<!-- Stage-by-stage clips: static/js/gallery.js reads static/data/media.json ("stages"). -->
 <section id="stages"><p class="kicker">Analysis</p>
 <h2 class="h2">Stage by stage</h2>
-<p class="muted sl">What each stage of the pipeline contributes.</p>
-<div class="ph-grid">
-  <div class="ph"><b>Vehicle removal</b><span>Coming soon</span></div>
-  <div class="ph"><b>View infill</b><span>Coming soon</span></div>
-  <div class="ph"><b>Depth supervision</b><span>Coming soon</span></div>
-  <div class="ph"><b>Insertion and harmonisation</b><span>Coming soon</span></div>
+<p class="muted sl">What individual stages change, each shown as a before-and-after comparison.</p>
+<div class="clips" id="stage-clips">
+  <div class="soon"><b>Stage comparisons</b><span>Coming soon</span></div>
 </div>
 </section>
 
 <section id="limitations"><p class="kicker">Discussion</p>
 <h2 class="h2">Limitations</h2>
-<div class="ph"><b>Limitations</b><span>Coming soon</span></div>
+<ul class="lims">
+  <li><b>Road geometry.</b> Trajectories follow lanes from map-derived road networks, which can be offset from the real
+  road by several metres. In some scenes a planned path therefore runs along the curb or partly over the sidewalk.</li>
+  <li><b>Generated views.</b> Synthesised views are not consistent in every detail: parked cars, signs or road markings
+  can change between neighbouring views, and such changes can carry over into the reconstruction.</li>
+  <li><b>Coverage.</b> Reconstruction quality falls off away from the crash zone and at viewpoints far from both the
+  capture line and the stations where views were synthesised, for example high third-person views.</li>
+  <li><b>Harmonisation.</b> The harmonisation model repaints whole frames. It can alter the road surface under a vehicle,
+  and inserted vehicles cast no shadows.</li>
+  <li><b>Vehicle shapes.</b> Vehicles come from a small asset library, not from the actual vehicles involved in the crash.</li>
+</ul>
 </section>
 
 <section id="bibtex"><p class="kicker">Citation</p>
 <h2 class="h2">BibTeX</h2>
-<div class="bib"><button class="bibc" id="copy-bibtex" type="button"><span class="copy-text">Copy</span></button><pre><code id="bibtex-code">@misc{crashrecast2026,
+<!-- BIBTEX: placeholder until the paper is out; replace title/author/note. -->
+<div class="bib"><button class="bibc" id="copy-bibtex" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-text">Copy</span></button><pre><code id="bibtex-code">@misc{crashrecast2026,
   title  = {CrashRecast: Agentic Crash Reconstruction from Accident Reports via World Models},
   author = {Anonymous},
   year   = {2026},
@@ -132,7 +220,13 @@ depth-supervised reconstruction, vehicle insertion and harmonisation.</p>
 <footer class="foot">
   <p class="lic">&copy; 2026 The CrashRecast Authors. This website is licensed under a
   <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+  <p class="lic">Street-level imagery &copy; Google. Reconstructions and renders are derived visualisations for research.</p>
 </footer>
 </div>
+
+<dialog id="figure-dialog" aria-labelledby="figure-title">
+  <div class="dialog-header"><h2 id="figure-title"></h2><button id="figure-close" class="dialog-close" type="button" aria-label="Close enlarged figure">&times;</button></div>
+  <div class="figure-viewport"><img id="figure-image" alt=""></div>
+</dialog>
 </body>
 </html>

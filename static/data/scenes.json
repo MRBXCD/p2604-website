@@ -1,0 +1,586 @@
+{
+ "version": 1,
+ "frame": "local metric, z up, origin at the impact point, +x east-ish (no georeference)",
+ "scenes": [
+  {
+   "slug": "diamond",
+   "name": "Los Angeles, CA",
+   "splat": "static/splats/diamond.spz",
+   "vehicles": "static/splats/diamond_vehicles.spz",
+   "poster": "static/images/splat/diamond.jpg",
+   "gaussians": 701101,
+   "bytes": 11554959,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -53,
+     -62,
+     -1
+    ],
+    "max": [
+     80,
+     44,
+     30
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      14.02,
+      -4.33,
+      1.72
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      12.29,
+      -4.23,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#bdbfc2",
+    "#d5d8dc"
+   ]
+  },
+  {
+   "slug": "grandville",
+   "name": "Grandville, MI",
+   "splat": "static/splats/grandville.spz",
+   "vehicles": "static/splats/grandville_vehicles.spz",
+   "poster": "static/images/splat/grandville.jpg",
+   "gaussians": 401881,
+   "bytes": 6656926,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -83,
+     -62,
+     -2
+    ],
+    "max": [
+     84,
+     56,
+     17
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      -12.94,
+      -7.41,
+      1.71
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      -6.46,
+      11.28,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#bfbec3",
+    "#d7d7db"
+   ]
+  },
+  {
+   "slug": "bay-city",
+   "name": "Bay City, MI",
+   "splat": "static/splats/bay-city.spz",
+   "vehicles": "static/splats/bay-city_vehicles.spz",
+   "poster": "static/images/splat/bay-city.jpg",
+   "gaussians": 529452,
+   "bytes": 8799608,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -88,
+     -46,
+     -2
+    ],
+    "max": [
+     87,
+     44,
+     18
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      -15.05,
+      1.2,
+      1.59
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      -0.05,
+      13.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#c8cbd0",
+    "#dfe2e6"
+   ]
+  },
+  {
+   "slug": "iron-mountain",
+   "name": "Iron Mountain, MI",
+   "splat": "static/splats/iron-mountain.spz",
+   "vehicles": "static/splats/iron-mountain_vehicles.spz",
+   "poster": "static/images/splat/iron-mountain.jpg",
+   "gaussians": 567157,
+   "bytes": 9464689,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -45,
+     -87,
+     -2
+    ],
+    "max": [
+     88,
+     42,
+     20
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      0.52,
+      -15.28,
+      1.38
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      4.78,
+      -10.88,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#9aa8be",
+    "#cad0da"
+   ]
+  },
+  {
+   "slug": "venice",
+   "name": "Los Angeles, CA",
+   "splat": "static/splats/venice.spz",
+   "vehicles": "static/splats/venice_vehicles.spz",
+   "poster": "static/images/splat/venice.jpg",
+   "gaussians": 642254,
+   "bytes": 10694058,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -88,
+     -49,
+     -2
+    ],
+    "max": [
+     88,
+     49,
+     18
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      13.24,
+      6.67,
+      1.52
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      12.84,
+      2.05,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#b8cadb",
+    "#e0e7ee"
+   ]
+  },
+  {
+   "slug": "dearborn",
+   "name": "Dearborn, MI",
+   "splat": "static/splats/dearborn.spz",
+   "vehicles": "static/splats/dearborn_vehicles.spz",
+   "poster": "static/images/splat/dearborn.jpg",
+   "gaussians": 655066,
+   "bytes": 10814242,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -88,
+     -84,
+     -2
+    ],
+    "max": [
+     47,
+     39,
+     19
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      2.6,
+      -14.73,
+      1.53
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      8.12,
+      10.16,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#bec1c3",
+    "#d9dbdd"
+   ]
+  },
+  {
+   "slug": "portage",
+   "name": "Portage, MI",
+   "splat": "static/splats/portage.spz",
+   "vehicles": "static/splats/portage_vehicles.spz",
+   "poster": "static/images/splat/portage.jpg",
+   "gaussians": 478141,
+   "bytes": 7916656,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -87,
+     -45,
+     -2
+    ],
+    "max": [
+     85,
+     44,
+     17
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      14.91,
+      0.22,
+      1.63
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      -0.13,
+      13.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#cbcbce",
+    "#e6e4e4"
+   ]
+  },
+  {
+   "slug": "auburn-hills",
+   "name": "Auburn Hills, MI",
+   "splat": "static/splats/auburn-hills.spz",
+   "vehicles": "static/splats/auburn-hills_vehicles.spz",
+   "poster": "static/images/splat/auburn-hills.jpg",
+   "gaussians": 579134,
+   "bytes": 9633685,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -43,
+     -87,
+     -2
+    ],
+    "max": [
+     84,
+     49,
+     19
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      -1.2,
+      -14.73,
+      1.62
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      8.13,
+      10.15,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#cacecf",
+    "#dee1e3"
+   ]
+  },
+  {
+   "slug": "detroit",
+   "name": "Detroit, MI",
+   "splat": "static/splats/detroit.spz",
+   "vehicles": "static/splats/detroit_vehicles.spz",
+   "poster": "static/images/splat/detroit.jpg",
+   "gaussians": 531112,
+   "bytes": 8849797,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -86,
+     -81,
+     -2
+    ],
+    "max": [
+     63,
+     39,
+     19
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      -14.07,
+      -3.98,
+      1.62
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      12.13,
+      -4.66,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#bcc2c9",
+    "#d8dbe3"
+   ]
+  },
+  {
+   "slug": "traverse-city",
+   "name": "Traverse City, MI",
+   "splat": "static/splats/traverse-city.spz",
+   "vehicles": "static/splats/traverse-city_vehicles.spz",
+   "poster": "static/images/splat/traverse-city.jpg",
+   "gaussians": 668875,
+   "bytes": 11153586,
+   "sh_degree": 0,
+   "bounds": {
+    "min": [
+     -88,
+     -87,
+     -2
+    ],
+    "max": [
+     37,
+     48,
+     20
+    ]
+   },
+   "views": [
+    {
+     "id": "street",
+     "label": "Street level",
+     "position": [
+      0.4,
+      -14.76,
+      1.87
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "fov": 60
+    },
+    {
+     "id": "corner",
+     "label": "Corner",
+     "position": [
+      -10.18,
+      -8.09,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      0.5
+     ],
+     "fov": 60
+    }
+   ],
+   "sky": [
+    "#96b0d3",
+    "#c1d2e9"
+   ]
+  }
+ ]
+}

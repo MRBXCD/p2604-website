@@ -1,9 +1,8 @@
-// WorldCorner project page: plain JS, no dependencies.
-// Behaviour follows the AGT project page: a section list that tracks the scroll position, an overview video
-// that plays while it is on screen, figures that open enlarged, and a copy button for the citation.
+// CrashRecast project page: plain JS, no dependencies.
+// Page chrome only: a section list that tracks the scroll position, figures that open enlarged, and a copy button
+// for the citation. Media driven by static/data/media.json lives in gallery.js; the 3D viewer in viewer.js.
 (function () {
   'use strict';
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // ---------------- section list: the dot follows the section in view; on narrow screens it folds into a pill ----------------
   function navigation() {
@@ -33,6 +32,8 @@
       queued = false;
       let k = 0;
       targets.forEach((s, i) => { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.35) k = i; });
+      // at the very bottom of the page the last section may never reach the 35% line
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) k = links.length - 1;
       links.forEach((a, i) => a.classList.toggle('on', i === k));
       current.textContent = links[k].textContent;
       const ra = links[k].getBoundingClientRect(), ru = dot.parentElement.getBoundingClientRect();
@@ -44,43 +45,11 @@
     spy();
   }
 
-  // ---------------- overview video: plays while on screen, unless the visitor paused it or prefers reduced motion ----------------
-  function teaser() {
-    const video = document.getElementById('teaser-video');
-    if (!video) return;
-    video.muted = true;
-    const wrap = video.closest('.vw');
-    const bar = wrap && wrap.querySelector('.ld i');
-    const fill = () => {
-      if (bar && video.duration && video.buffered.length)
-        bar.style.width = Math.min(100, video.buffered.end(video.buffered.length - 1) / video.duration * 100) + '%';
-    };
-    const busy = () => { if (video.readyState < 4 && wrap) wrap.classList.add('loading'); fill(); };
-    const idle = () => { if (wrap) wrap.classList.remove('loading'); };
-    video.addEventListener('waiting', busy);
-    video.addEventListener('progress', fill);
-    video.addEventListener('canplaythrough', () => { fill(); idle(); });
-    video.addEventListener('playing', idle);
-
-    let wanted = !reduceMotion.matches, visible = false, auto = false;
-    // A pause the page did not issue is the visitor's choice and is kept.
-    video.addEventListener('pause', () => { if (!auto && visible && !document.hidden && !video.ended) wanted = false; });
-    video.addEventListener('play', () => { wanted = true; busy(); });
-    function refresh() {
-      auto = true;
-      if (wanted && visible && !document.hidden) video.play().catch(() => {}); else video.pause();
-      setTimeout(() => { auto = false; }, 0);
-    }
-    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; refresh(); }, { threshold: 0.25 }).observe(video);
-    document.addEventListener('visibilitychange', refresh);
-  }
-
-  // ---------------- enlarged paper figures ----------------
+  // ---------------- enlarged figures ----------------
   function figures() {
     const dialog = document.getElementById('figure-dialog');
     if (!dialog || !dialog.showModal) return;
     const image = document.getElementById('figure-image');
-    // delegated, so figures rendered later (the qualitative examples) open too
     document.addEventListener('click', event => {
       const button = event.target.closest('.figure-open');
       if (!button) return;
@@ -122,6 +91,6 @@
     });
   }
 
-  const start = () => { navigation(); teaser(); figures(); citation(); };
+  const start = () => { navigation(); figures(); citation(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
