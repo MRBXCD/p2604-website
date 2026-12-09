@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrashRecast: Recasting Real-World Crashes into Drivable 3D Gaussian Scenes</title>
+<meta name="description" content="CrashRecast rebuilds the street where a real crash happened as a 3D Gaussian scene from street-level imagery and re-enacts the crash in it.">
+<meta name="theme-color" content="#f5f1ea">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CrashRecast: Recasting Real-World Crashes into Drivable 3D Gaussian Scenes">
+<meta property="og:description" content="From a crash record and street-level imagery to a 3D Gaussian scene of the real street, with both vehicles re-enacting the crash.">
+<link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+<link rel="preload" href="static/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="static/fonts/ebgaramond-600.woff2" as="font" type="font/woff2" crossorigin>
+<!-- All assets are local; every URL is relative so the page works from a sub-path. -->
+<link rel="stylesheet" href="static/css/site.css?v=1">
+<script defer src="static/js/index.js?v=1"></script>
+</head>
+<body>
+<div class="page" id="top">
+
+<header class="hdr">
+  <h1 class="title"><span class="bn">Crash</span><span class="br">Recast</span>: Recasting Real-World Crashes into Drivable 3D Gaussian Scenes</h1>
+  <!-- Author block: replace the line below with
+       <p class="authors"><span><a href="...">Name</a><sup>1*</sup></span>, ...</p>
+       <p class="affs"><span><sup>1</sup>Affiliation</span> ...</p>
+       <p class="eq"><span><sup>*</sup>Equal contribution</span></p> -->
+  <p class="authors">Authors to be announced</p>
+  <div class="btns">
+    <span class="btn off" title="Coming soon">Paper (soon)</span>
+    <span class="btn off" title="Coming soon">Code (soon)</span>
+    <a class="btn" href="#viewer">Explore in 3D</a>
+    <a class="btn" href="#gallery">Crash gallery</a>
+  </div>
+</header>
+
+<!-- Teaser video goes here -->
+<div class="frame vw">
+  <div class="ph wide"><b>Overview video</b><span>Coming soon</span></div>
+</div>
+
+<div class="cols">
+<nav aria-label="Sections">
+  <button class="navt" aria-expanded="false" aria-controls="navp"><span class="navt-l">Overview</span></button>
+  <div class="navp" id="navp">
+    <ul class="nl">
+      <li class="dot" aria-hidden="true"></li>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#viewer">Explore in 3D</a></li>
+      <li><a href="#gallery">Crash gallery</a></li>
+      <li><a href="#stages">Stage by stage</a></li>
+      <li><a href="#limitations">Limitations</a></li>
+      <li><a href="#bibtex">Citation</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main">
+
+<section id="overview"><p class="kicker">Overview</p>
+<h2 class="h2">From a crash record to a street you can drive through</h2>
+<p class="muted sl"><span class="bn">Crash</span><span class="br">Recast</span> rebuilds the street where a real crash happened as a
+3D Gaussian scene from street-level imagery, and re-enacts the crash in it with both vehicles, viewable from
+any camera.</p>
+<details class="fold" open>
+  <summary>Abstract</summary>
+  <div class="ph"><b>Abstract</b><span>Coming soon</span></div>
+</details>
+</section>
+
+<section id="pipeline"><p class="kicker">Method</p>
+<h2 class="h2">Pipeline</h2>
+<p class="muted sl">Five stages: vehicle removal and depth, crash trajectory planning, crash-zone view infill,
+depth-supervised reconstruction, vehicle insertion and harmonisation.</p>
+<div class="ph wide"><b>Pipeline figure</b><span>Coming soon</span></div>
+<div class="ph-grid" style="margin-top:14px">
+  <div class="ph"><b>1 · Input and vehicle removal</b></div>
+  <div class="ph"><b>2 · Crash trajectory planning</b></div>
+  <div class="ph"><b>3 · Crash-zone view infill</b></div>
+  <div class="ph"><b>4 · Depth-supervised reconstruction</b></div>
+  <div class="ph"><b>5 · Vehicle insertion and harmonisation</b></div>
+</div>
+</section>
+
+<section id="viewer"><p class="kicker">Interactive</p>
+<h2 class="h2">Explore the reconstructed scenes in 3D</h2>
+<p class="muted sl">Orbit each rebuilt street in the browser, with the two vehicles placed at the moment of impact.</p>
+<div class="chips" aria-hidden="true">
+  <span class="chip on">Scene 1</span><span class="chip">Scene 2</span><span class="chip">Scene 3</span><span class="chip">&hellip;</span>
+</div>
+<div class="ph wide tall"><b>Interactive Gaussian-splat viewer</b><span>Coming soon</span></div>
+</section>
+
+<section id="gallery"><p class="kicker">Results</p>
+<h2 class="h2">Crash gallery</h2>
+<p class="muted sl">Each crash re-enacted in its reconstructed scene, seen from the six cameras of either vehicle.</p>
+<div class="chips" aria-hidden="true">
+  <span class="chip on">Scene 1</span><span class="chip">Scene 2</span><span class="chip">Scene 3</span><span class="chip">&hellip;</span>
+</div>
+<div class="ph wide"><b>Six-camera crash video</b><span>Coming soon</span></div>
+</section>
+
+<section id="stages"><p class="kicker">Analysis</p>
+<h2 class="h2">Stage by stage</h2>
+<p class="muted sl">What each stage of the pipeline contributes.</p>
+<div class="ph-grid">
+  <div class="ph"><b>Vehicle removal</b><span>Coming soon</span></div>
+  <div class="ph"><b>View infill</b><span>Coming soon</span></div>
+  <div class="ph"><b>Depth supervision</b><span>Coming soon</span></div>
+  <div class="ph"><b>Insertion and harmonisation</b><span>Coming soon</span></div>
+</div>
+</section>
+
+<section id="limitations"><p class="kicker">Discussion</p>
+<h2 class="h2">Limitations</h2>
+<div class="ph"><b>Limitations</b><span>Coming soon</span></div>
+</section>
+
+<section id="bibtex"><p class="kicker">Citation</p>
+<h2 class="h2">BibTeX</h2>
+<div class="bib"><button class="bibc" id="copy-bibtex" type="button"><span class="copy-text">Copy</span></button><pre><code id="bibtex-code">@misc{crashrecast2026,
+  title  = {CrashRecast: Recasting Real-World Crashes into Drivable 3D Gaussian Scenes},
+  author = {Anonymous},
+  year   = {2026},
+  note   = {In preparation}
+}</code></pre></div>
+</section>
+
+</main>
+</div>
+
+<footer class="foot">
+  <p class="lic">&copy; 2026 The CrashRecast Authors. This website is licensed under a
+  <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</footer>
+</div>
+</body>
+</html>
