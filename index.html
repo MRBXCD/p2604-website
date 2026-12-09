@@ -19,9 +19,11 @@
 <link rel="preload" href="static/fonts/ebgaramond-600.woff2" as="font" type="font/woff2" crossorigin>
 <!-- All assets are local and every URL is relative, so the page works from a sub-path and offline.
      Bump ?v= after editing a JS/CSS file so browsers drop their cached copy. -->
-<link rel="stylesheet" href="static/css/site.css?v=3">
+<link rel="stylesheet" href="static/css/site.css?v=4">
 <script defer src="static/js/index.js?v=2"></script>
 <script defer src="static/js/gallery.js?v=3"></script>
+<link rel="stylesheet" href="static/css/task.css?v=1">
+<script defer src="static/js/task.js?v=1"></script>
 <!-- The 3D viewer loads three.js and Spark (vendored under static/js/vendor) only when a visitor asks for a scene. -->
 <script type="importmap">
 { "imports": {
@@ -30,7 +32,7 @@
   "@sparkjsdev/spark": "./static/js/vendor/spark/spark.module.min.js"
 } }
 </script>
-<script type="module" src="static/js/viewer.js?v=8"></script>
+<script type="module" src="static/js/viewer.js?v=9"></script>
 </head>
 <body>
 <!-- Icon sprite: small inline SVG icons used as <svg class="ic"><use href="#i-..."/></svg> -->
@@ -60,7 +62,7 @@
          <a class="btn" href="..." target="_blank" rel="noopener"> and drop "(soon)". -->
     <span class="btn off" title="Coming soon" aria-disabled="true"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>Paper (soon)</span>
     <span class="btn off" title="Coming soon" aria-disabled="true"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>Code (soon)</span>
-    <a class="btn" href="#viewer"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg>Explore in 3D</a>
+    <a class="btn" href="#task"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg>Explore in 4D</a>
     <a class="btn" href="#gallery"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Crash gallery</a>
   </div>
 </header>
@@ -79,7 +81,6 @@
       <li class="dot" aria-hidden="true"></li>
       <li><a href="#task">Task</a></li>
       <li><a href="#pipeline">Pipeline</a></li>
-      <li><a href="#viewer">Explore in 3D</a></li>
       <li><a href="#gallery">Crash gallery</a></li>
       <li><a href="#stages">Stage by stage</a></li>
       <li><a href="#limitations">Limitations</a></li>
@@ -89,28 +90,38 @@
 </nav>
 <main id="main">
 
+<!-- Task: crash report -> key facts -> 4D digital twin. static/js/task.js reads static/data/reports.json, builds the
+     report stack (#tk-pick) and the key-facts card (#tk-card), and keeps the viewer (#vx, built by viewer.js) on the
+     same crash. Without reports.json the viewer is still shown. -->
 <section id="task"><p class="kicker">Task</p>
 <h2 class="h2">From an accident report to a 4D digital twin of the crash.</h2>
-<p class="muted sl"><b>Input:</b> a police accident report, which records where a crash happened, how the two
-vehicles were moving and what they were. <b>Output:</b> the real street rebuilt as a Gaussian scene from sparse
-street-level imagery, with both vehicles re-enacting the crash in it, renderable from any viewpoint including either
-vehicle's cameras.</p>
+<p class="muted sl">Pick a crash report: the facts read from it, and the crash rebuilt as a 4D scene.</p>
+<div class="tk" id="tk">
+ <div class="tk-grid">
+  <div class="tk-in">
+   <p class="tk-lab"><b>Input</b> Crash report</p>
+   <div class="tk-pick" id="tk-pick"><noscript><p class="soon">The crash reports need JavaScript.</p></noscript></div>
+  </div>
+  <div class="tk-arr tk-a1" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M3 12h38M33 5l8 7-8 7"/></svg></div>
+  <div class="tk-key">
+   <p class="tk-lab">Read from the report</p>
+   <div class="tk-card" id="tk-card" aria-live="polite"></div>
+   <div class="tk-arr tk-a2" aria-hidden="true"><span>Reconstruct</span><i></i></div>
+  </div>
+  <div class="tk-out">
+   <p class="tk-lab"><b>Output</b> 4D digital twin<span class="tk-now" id="tk-now"></span></p>
+   <div class="vx" id="vx" data-chips="hidden">
+    <div class="chips" id="vx-chips" role="group" aria-label="Scene"></div>
+    <div class="soon" id="vx-soon"><b>Interactive 4D scenes</b><span>Coming soon</span></div>
+   </div>
+  </div>
+ </div>
+</div>
 </section>
 
 <section id="pipeline"><p class="kicker">Method</p>
 <h2 class="h2">Pipeline</h2>
 <div class="figure-card"><button class="figure-open" type="button" data-figure-title="The CrashRecast pipeline" aria-label="Enlarge the pipeline figure"><img src="static/images/pipeline.svg?v=4" width="1280" height="560" loading="lazy" decoding="async" alt="CrashRecast pipeline: a crash report gives the crash location and the vehicles' pre-crash motion; street-view images of the location are cleaned of vehicles, densified and reconstructed as 3D Gaussians; two vehicle models are then driven along the estimated trajectories to form a 4D digital twin that is rendered from a third-person view and from the vehicles' cameras."></button></div>
-</section>
-
-<!-- Interactive viewer: static/js/viewer.js reads static/data/scenes.json and builds everything inside #vx. -->
-<section id="viewer"><p class="kicker">Interactive</p>
-<h2 class="h2">Explore in 3D</h2>
-<p class="muted sl">Each reconstructed street as a Gaussian splat, centred on the impact point. A scene is a download of
-several megabytes and is only fetched when you ask for it.</p>
-<div class="vx" id="vx">
-  <div class="chips" id="vx-chips" role="group" aria-label="Scene"></div>
-  <div class="soon" id="vx-soon"><b>Interactive 3D scenes</b><span>Coming soon</span></div>
-</div>
 </section>
 
 <!-- Crash gallery: static/js/gallery.js reads static/data/media.json ("crashes"). -->
@@ -171,6 +182,10 @@ vehicle. Clips end at first contact.</p>
 <dialog id="figure-dialog" aria-labelledby="figure-title">
   <div class="dialog-header"><h2 id="figure-title"></h2><button id="figure-close" class="dialog-close" type="button" aria-label="Close enlarged figure">&times;</button></div>
   <div class="figure-viewport"><img id="figure-image" alt=""></div>
+</dialog>
+<dialog id="report-dialog" class="tk-dialog" aria-labelledby="report-title">
+  <div class="dialog-header"><h2 id="report-title">Crash report</h2><button id="report-close" class="dialog-close" type="button" aria-label="Close the report">&times;</button></div>
+  <div class="tk-dlg-body" id="report-body"></div>
 </dialog>
 </body>
 </html>
