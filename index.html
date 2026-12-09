@@ -73,11 +73,11 @@
 
 <div class="cols">
 <nav aria-label="Sections">
-  <button class="navt" aria-expanded="false" aria-controls="navp"><span class="navt-l">Overview</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+  <button class="navt" aria-expanded="false" aria-controls="navp"><span class="navt-l">Task</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
   <div class="navp" id="navp">
     <ul class="nl">
       <li class="dot" aria-hidden="true"></li>
-      <li><a href="#overview">Overview</a></li>
+      <li><a href="#task">Task</a></li>
       <li><a href="#pipeline">Pipeline</a></li>
       <li><a href="#viewer">Explore in 3D</a></li>
       <li><a href="#gallery">Crash gallery</a></li>
@@ -89,73 +89,17 @@
 </nav>
 <main id="main">
 
-<section id="overview"><p class="kicker">Overview</p>
-<h2 class="h2">A real crash, re-enacted on the street where it happened.</h2>
-<p class="muted sl"><span class="bn">Crash</span><span class="br">Recast</span> starts from an accident report &mdash;
-the crash location, the pre-crash trajectories of the two vehicles and their vehicle types &mdash; and street-level
-panoramas of that location. An automatically orchestrated pipeline, in which a generative world model synthesises the
-viewpoints the panoramas miss and a generative harmonisation model blends in the inserted vehicles, returns a 3D Gaussian
-scene of the real street in which both vehicles re-enact the crash, renderable from any vehicle's cameras.</p>
-<!-- Foldable: <details open> keeps it visible on load; drop "open" to have the page start collapsed. -->
-<details class="fold" open>
-  <summary>Abstract <svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-  <p class="body-text">Accident reports describe where two vehicles collided and how they moved before the impact, but not
-  what the street looked like from inside those vehicles. <span class="bn">Crash</span><span class="br">Recast</span> turns
-  such a report into a scene that can be rendered from the vehicles' own cameras, in five stages. Street-level panoramas of the crash
-  location are cut into pinhole views, parked and moving vehicles are removed with an image-editing model, and metric depth
-  and an initial point cloud are estimated with MapAnything. The crash is replayed in traffic simulation (TeraSim / SUMO)
-  to obtain two six-second trajectories that end at first contact. Because the panoramas were captured about 2.5&nbsp;m
-  above the road and roughly 10&nbsp;m apart, while a car's cameras sit about 1.5&nbsp;m high, a pose-conditioned image
-  generator (World Labs Atlas / Marble&nbsp;2) synthesises additional views at that height along both trajectories:
-  14 stations with six cameras each, 84 views per scene. Real and synthesised frames are reconstructed into 3D Gaussians
-  with NVIDIA NuRec (3DGUT) under depth supervision, which suppresses a semi-transparent haze layer that otherwise forms
-  above the road. Two vehicle assets are then inserted along the planned trajectories, each vehicle's six surround
-  cameras are rendered, and a harmonisation model relights and blends the inserted vehicles into the frames. The pipeline
-  has been applied to ten crash locations in California and Michigan.</p>
-</details>
+<section id="task"><p class="kicker">Task</p>
+<h2 class="h2">From an accident report to a 4D digital twin of the crash.</h2>
+<p class="muted sl"><b>Input:</b> a police accident report, which records where a crash happened, how the two
+vehicles were moving and what they were. <b>Output:</b> the real street rebuilt as a Gaussian scene from sparse
+street-level imagery, with both vehicles re-enacting the crash in it, renderable from any viewpoint including either
+vehicle's cameras.</p>
 </section>
 
 <section id="pipeline"><p class="kicker">Method</p>
-<h2 class="h2">Five stages from an accident report to a rendered scene</h2>
-<p class="muted sl">Street-level imagery provides the appearance of the street; the accident report provides the motion.
-Generated views fill in the viewpoints the imagery does not cover, and the reconstruction ties both together.</p>
+<h2 class="h2">Pipeline</h2>
 <div class="figure-card"><button class="figure-open" type="button" data-figure-title="The CrashRecast pipeline" aria-label="Enlarge the pipeline figure"><img src="static/images/pipeline.svg?v=3" width="1200" height="588" loading="lazy" decoding="async" alt="The five-stage CrashRecast pipeline: street-level panoramas are cleared of vehicles and given metric depth; the accident report is turned into two vehicle trajectories in traffic simulation; an image generator synthesises views along both trajectories at vehicle camera height; the street is reconstructed as 3D Gaussians with depth supervision; two vehicles are inserted, rendered from each vehicle's six cameras and harmonised."></button></div>
-<p class="figure-caption"><b>The CrashRecast pipeline.</b> Thumbnails and the bird's-eye inset come from the Los Angeles
-scene (an unprotected left turn across oncoming traffic); diamonds in the inset mark the stations where views are
-synthesised. Click the figure to enlarge it. Street-level imagery &copy; Google.</p>
-
-<div class="stages">
-  <div class="stage" style="--c:#3a6db0">
-    <h3 class="stage-head"><b>1</b>Input and vehicle removal</h3>
-    <dl><dt>In</dt><dd>Street-level panoramas along both vehicles' approach, each cut into six pinhole views.</dd>
-    <dt>Does</dt><dd>Removes parked and moving vehicles with an image-editing model; estimates metric depth with MapAnything.</dd>
-    <dt>Out</dt><dd>Vehicle-free frames, per-frame depth and an initial point cloud.</dd></dl>
-  </div>
-  <div class="stage" style="--c:#b0601a">
-    <h3 class="stage-head"><b>2</b>Crash trajectory planning</h3>
-    <dl><dt>In</dt><dd>From the accident report: the crash location, the two vehicles' pre-crash paths and their vehicle types.</dd>
-    <dt>Does</dt><dd>Replays the crash in traffic simulation (TeraSim / SUMO) on the local road network.</dd>
-    <dt>Out</dt><dd>Two trajectories of 6&nbsp;s that end at first contact (t&nbsp;=&nbsp;0).</dd></dl>
-  </div>
-  <div class="stage" style="--c:#6a55b0">
-    <h3 class="stage-head"><b>3</b>Crash-zone view infill</h3>
-    <dl><dt>In</dt><dd>Nearby real frames as context; target camera poses at 1.5&nbsp;m height along both trajectories.</dd>
-    <dt>Does</dt><dd>A pose-conditioned image generator (World Labs Atlas / Marble&nbsp;2) synthesises each target view.</dd>
-    <dt>Out</dt><dd>84 synthesised views with depth: 14 stations &times; 6 cameras.</dd></dl>
-  </div>
-  <div class="stage" style="--c:#2c7d5a">
-    <h3 class="stage-head"><b>4</b>Depth-supervised reconstruction</h3>
-    <dl><dt>In</dt><dd>Real and synthesised frames, their depth, the initial point cloud.</dd>
-    <dt>Does</dt><dd>Optimises 3D Gaussians with NVIDIA NuRec (3DGUT) for 30k steps; the depth loss suppresses a semi-transparent haze layer above the road.</dd>
-    <dt>Out</dt><dd>A vehicle-free 3D Gaussian scene of the street.</dd></dl>
-  </div>
-  <div class="stage" style="--c:#b0427a">
-    <h3 class="stage-head"><b>5</b>Vehicle insertion and harmonisation</h3>
-    <dl><dt>In</dt><dd>The scene, the two trajectories and two vehicle assets (Tesla Model&nbsp;Y, Honda Civic).</dd>
-    <dt>Does</dt><dd>Inserts the vehicles along their trajectories, renders each vehicle's six surround cameras, then relights and blends them with Harmonizer.</dd>
-    <dt>Out</dt><dd>A six-camera video of the crash from each vehicle.</dd></dl>
-  </div>
-</div>
 </section>
 
 <!-- Interactive viewer: static/js/viewer.js reads static/data/scenes.json and builds everything inside #vx. -->
