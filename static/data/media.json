@@ -5,8 +5,8 @@
     "poster": "static/images/posters/hero.jpg",
     "width": 1920,
     "height": 1080,
-    "duration": 54.6,
-    "alt": "Explainer in three parts. A police crash report from Auburn Hills, Michigan (text and a sketch, no footage) yields the location, the two vehicles and how each was moving. Street-level photos of the site are cleaned of parked cars, densified with generated views and rebuilt as a 3D street. Two cars drop onto their planned paths and re-enact the 4.5 seconds before the collision, also seen from each car's six cameras: a 4D digital twin of the crash."
+    "duration": 56.1,
+    "alt": "Explainer in three parts. A written automated-vehicle crash report from Los Angeles (text only, no footage) yields the location, the two vehicles, how each was moving and where they touched: the SUV behind strikes the automated vehicle's rear left. Street View photos of the street, parked cars included, plus generated views from car height are rebuilt as a 3D street. Two cars drop onto their planned paths and re-enact the last 6 seconds before contact, also seen from each car's six cameras: a 4D digital twin of the crash."
   },
   "crashes": [
     {
