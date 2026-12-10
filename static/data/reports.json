@@ -1,8 +1,50 @@
 {
  "version": 1,
- "default": "auburn-hills",
+ "default": "diamond",
  "note": "Display copy of public crash reports: identifiers, coordinates and injury details removed.",
  "scenes": [
+  {
+   "slug": "diamond",
+   "name": "Los Angeles, CA",
+   "form": "av",
+   "date": "April 2026",
+   "crash_type": "Left turn, left turn",
+   "roads": [
+    "Diamond St",
+    "N Fremont Ave"
+   ],
+   "weather": "Clear",
+   "light": "Dark, street lights",
+   "surface": "Dry",
+   "traffic_control": "Stop sign",
+   "speed_limit": null,
+   "lanes": null,
+   "units": [
+    {
+     "unit": "Unit 1",
+     "vehicle": "a",
+     "kind": "Automated vehicle",
+     "direction": "Northwest-bound",
+     "action": "Turning left"
+    },
+    {
+     "unit": "Unit 2",
+     "vehicle": "b",
+     "kind": "SUV",
+     "direction": "Northwest-bound",
+     "action": "Turning left"
+    }
+   ],
+   "narrative": [
+    "In April 2026 an automated vehicle (\"the AV\") operating in Los Angeles, California was in a collision involving an SUV on Diamond Street at N. Fremont Avenue.",
+    "The AV was stopped facing northwest on Diamond Street for a stop sign at the intersection with N. Fremont Avenue with its left turn signal activated. The AV proceeded forward into the intersection and began to initiate a left turn onto N. Fremont Avenue, and an SUV, initially stopped behind the AV, proceeded forward and maneuvered to the right towards the AV, and the front of the SUV made contact with the rear left side of the AV. As the AV continued to turn left, the SUV began to turn left and proceeded forward again, and the front of the SUV made additional contact with the rear right side of the AV. At the time of the impacts, the AV's Level 4 ADS was engaged in autonomous mode. The AV sustained damage. [[redacted]]",
+    "[[redacted]]"
+   ],
+   "diagram": null,
+   "match": "partial",
+   "reenacted": "Mid-block U-turn struck by the following car",
+   "match_note": "Same two vehicles and the same contact (the follower's front into the lead vehicle's rear left), but staged mid-block as a U-turn instead of a left turn at the intersection."
+  },
   {
    "slug": "auburn-hills",
    "name": "Auburn Hills, MI",
@@ -96,94 +138,6 @@
    "match_note": "The reconstruction follows the report: Vehicle A is Unit 1, Vehicle B is Unit 2."
   },
   {
-   "slug": "traverse-city",
-   "name": "Traverse City, MI",
-   "form": "police",
-   "date": "August 2023",
-   "crash_type": "Angle",
-   "roads": [
-    "S Division St",
-    "W 11th St"
-   ],
-   "weather": "Rain",
-   "light": "Daylight",
-   "surface": "Wet",
-   "traffic_control": "Stop sign",
-   "speed_limit": "40 mph",
-   "lanes": "4",
-   "units": [
-    {
-     "unit": "Unit 1",
-     "vehicle": "a",
-     "kind": null,
-     "direction": "Eastbound",
-     "action": "Going straight ahead"
-    },
-    {
-     "unit": "Unit 2",
-     "vehicle": "b",
-     "kind": null,
-     "direction": "Northbound",
-     "action": "Going straight ahead"
-    }
-   ],
-   "narrative": [
-    "Driver of unit #1 was headed E/B on W Eleventh St crossing S Division St. According to witnesses, the driver of unit #1 did not stop at the stop sign on W Eleventh St and went around another vehicle stopped at the stop sign before proceeding into traffic on S Division St. Unit #2 was N/B on S Division St with the right of way. Driver of unit #2 collided with the passenger side of unit #1. [[redacted]]"
-   ],
-   "diagram": {
-    "src": "static/images/reports/traverse-city.webp",
-    "width": 720,
-    "height": 633
-   },
-   "match": "consistent",
-   "reenacted": "Angle collision at an intersection",
-   "match_note": "The reconstruction follows the report: Vehicle A is Unit 1, Vehicle B is Unit 2."
-  },
-  {
-   "slug": "detroit",
-   "name": "Detroit, MI",
-   "form": "police",
-   "date": "August 2023",
-   "crash_type": "Angle",
-   "roads": [
-    "Van Dyke St",
-    "Harper Ave"
-   ],
-   "weather": "Clear",
-   "light": "Daylight",
-   "surface": "Dry",
-   "traffic_control": "Traffic signal",
-   "speed_limit": "35 mph",
-   "lanes": "6",
-   "units": [
-    {
-     "unit": "Unit 1",
-     "vehicle": "a",
-     "kind": null,
-     "direction": "Eastbound",
-     "action": "Going straight ahead"
-    },
-    {
-     "unit": "Unit 2",
-     "vehicle": "b",
-     "kind": null,
-     "direction": "Northbound",
-     "action": "Going straight ahead"
-    }
-   ],
-   "narrative": [
-    "UNIT 2 WALKED INTO THE STATION TO FILE A HIT AND RUN REPORT. UNIT 2 STATED THAT HE WAS TRAVELING N/B ON VAN DYKE, CROSSING THE INTERSECTION AT HARPER. WHEN UNIT 1 DISREGARDED THE RED LIGHT CAUSING THEM TO COLLIDE. UNIT 1 THEN FLED LOCATION."
-   ],
-   "diagram": {
-    "src": "static/images/reports/detroit.webp",
-    "width": 500,
-    "height": 500
-   },
-   "match": "consistent",
-   "reenacted": "Angle collision at an intersection",
-   "match_note": "The reconstruction follows the report: Vehicle A is Unit 1, Vehicle B is Unit 2."
-  },
-  {
    "slug": "venice",
    "name": "Los Angeles, CA",
    "form": "av",
@@ -224,224 +178,6 @@
    "match": "consistent",
    "reenacted": "Unprotected left turn across oncoming traffic",
    "match_note": "The reconstruction follows the report: Vehicle A is Unit 1 (the automated vehicle), Vehicle B is Unit 2."
-  },
-  {
-   "slug": "iron-mountain",
-   "name": "Iron Mountain, MI",
-   "form": "police",
-   "date": "August 2023",
-   "crash_type": "Angle",
-   "roads": [
-    "Carpenter Ave",
-    "W C St"
-   ],
-   "weather": "Clear",
-   "light": "Daylight",
-   "surface": "Dry",
-   "traffic_control": "None",
-   "speed_limit": "25 mph",
-   "lanes": "4",
-   "units": [
-    {
-     "unit": "Unit 1",
-     "vehicle": "a",
-     "kind": null,
-     "direction": "Westbound",
-     "action": "Going straight ahead"
-    },
-    {
-     "unit": "Unit 2",
-     "vehicle": "b",
-     "kind": null,
-     "direction": "Northbound",
-     "action": "Going straight ahead"
-    }
-   ],
-   "narrative": [
-    "Unit #1 was traveling West on West C St. and failed to yield while crossing Carpenter Ave. Unit #2 was traveling North on Carpenter Ave. and collided with Unit #1."
-   ],
-   "diagram": {
-    "src": "static/images/reports/iron-mountain.webp",
-    "width": 714,
-    "height": 634
-   },
-   "match": "partial",
-   "reenacted": "Turning car struck at an intersection",
-   "match_note": "Directions match the report, but the reconstruction has Vehicle A (Unit 1) turning where the report has it going straight."
-  },
-  {
-   "slug": "bay-city",
-   "name": "Bay City, MI",
-   "form": "police",
-   "date": "August 2023",
-   "crash_type": "Head-on, left turn",
-   "roads": [
-    "Lafayette Ave",
-    "Garfield Ave"
-   ],
-   "weather": "Cloudy",
-   "light": "Daylight",
-   "surface": "Dry",
-   "traffic_control": "Traffic signal",
-   "speed_limit": "25 mph",
-   "lanes": "4",
-   "units": [
-    {
-     "unit": "Unit 1",
-     "vehicle": "a",
-     "kind": null,
-     "direction": "Westbound",
-     "action": "Turning left"
-    },
-    {
-     "unit": "Unit 2",
-     "vehicle": "b",
-     "kind": null,
-     "direction": "Eastbound",
-     "action": "Going straight ahead"
-    }
-   ],
-   "narrative": [
-    "Unit 1 was traveling WB on Lafayette Ave towards Garfield Ave in the left lane. The lane Unit 1 was traveling in clearly prohibits vehicles from turning left by a sign posted near the traffic lights and a white arrow painted on the lane. Unit 2 was traveling EB on Lafayette Ave towards Garfield Ave in the right lane. Once at the intersection, Unit 1 began turning left onto Garfield Ave and struck Unit 2 on the left front of the moped causing the driver to fall off."
-   ],
-   "diagram": {
-    "src": "static/images/reports/bay-city.webp",
-    "width": 500,
-    "height": 481
-   },
-   "match": "partial",
-   "reenacted": "Head-on collision after crossing the centre line",
-   "match_note": "Directions match, but the reconstruction stages a head-on crash in which Vehicle B (Unit 2) crosses the centre line; in the report Unit 1 turns left into Unit 2, a moped."
-  },
-  {
-   "slug": "diamond",
-   "name": "Los Angeles, CA",
-   "form": "av",
-   "date": "April 2026",
-   "crash_type": "Left turn, left turn",
-   "roads": [
-    "Diamond St",
-    "N Fremont Ave"
-   ],
-   "weather": "Clear",
-   "light": "Dark, street lights",
-   "surface": "Dry",
-   "traffic_control": "Stop sign",
-   "speed_limit": null,
-   "lanes": null,
-   "units": [
-    {
-     "unit": "Unit 1",
-     "vehicle": "a",
-     "kind": "Automated vehicle",
-     "direction": "Northwest-bound",
-     "action": "Turning left"
-    },
-    {
-     "unit": "Unit 2",
-     "vehicle": "b",
-     "kind": "SUV",
-     "direction": "Northwest-bound",
-     "action": "Turning left"
-    }
-   ],
-   "narrative": [
-    "In April 2026 an automated vehicle (\"the AV\") operating in Los Angeles, California was in a collision involving an SUV on Diamond Street at N. Fremont Avenue.",
-    "The AV was stopped facing northwest on Diamond Street for a stop sign at the intersection with N. Fremont Avenue with its left turn signal activated. The AV proceeded forward into the intersection and began to initiate a left turn onto N. Fremont Avenue, and an SUV, initially stopped behind the AV, proceeded forward and maneuvered to the right towards the AV, and the front of the SUV made contact with the rear left side of the AV. As the AV continued to turn left, the SUV began to turn left and proceeded forward again, and the front of the SUV made additional contact with the rear right side of the AV. At the time of the impacts, the AV's Level 4 ADS was engaged in autonomous mode. The AV sustained damage. [[redacted]]",
-    "[[redacted]]"
-   ],
-   "diagram": null,
-   "match": "partial",
-   "reenacted": "Mid-block U-turn struck by the following car",
-   "match_note": "Same two vehicles and the same contact (the follower's front into the lead vehicle's rear left), but staged mid-block as a U-turn instead of a left turn at the intersection."
-  },
-  {
-   "slug": "grandville",
-   "name": "Grandville, MI",
-   "form": "police",
-   "date": "August 2023",
-   "crash_type": "Head-on, left turn",
-   "roads": [
-    "Chicago Dr SW",
-    "Canal Ave SW"
-   ],
-   "weather": "Clear",
-   "light": "Daylight",
-   "surface": "Dry",
-   "traffic_control": "Traffic signal",
-   "speed_limit": "25 mph",
-   "lanes": "5",
-   "units": [
-    {
-     "unit": "Unit 1",
-     "vehicle": null,
-     "kind": null,
-     "direction": "Westbound",
-     "action": "Turning left"
-    },
-    {
-     "unit": "Unit 2",
-     "vehicle": null,
-     "kind": null,
-     "direction": "Eastbound",
-     "action": "Going straight ahead"
-    }
-   ],
-   "narrative": [
-    "Unit 1 was turning southbound onto Canal Ave. SW, from westbound Chicago Dr. SW. Unit 1 was unsure whether or not they had a green or red light. Unit 2 was traveling eastbound on Chicago Dr. SW and crashed into Unit 1 while in the intersection. Unit 2 was sure they had the green light."
-   ],
-   "diagram": {
-    "src": "static/images/reports/grandville.webp",
-    "width": 500,
-    "height": 500
-   },
-   "match": "mismatch",
-   "reenacted": "Rear-end in the same lane",
-   "match_note": "The reconstruction re-enacts a different crash: a same-lane rear-end with both vehicles eastbound on Unit 2's path, not the report's left-turn crash."
-  },
-  {
-   "slug": "portage",
-   "name": "Portage, MI",
-   "form": "police",
-   "date": "August 2023",
-   "crash_type": "Head-on, left turn",
-   "roads": [
-    "W Centre Ave",
-    "Shaver Rd"
-   ],
-   "weather": "Cloudy",
-   "light": "Daylight",
-   "surface": "Dry",
-   "traffic_control": "Traffic signal",
-   "speed_limit": "35 mph",
-   "lanes": "5",
-   "units": [
-    {
-     "unit": "Unit 1",
-     "vehicle": null,
-     "kind": null,
-     "direction": "Eastbound",
-     "action": "Turning left"
-    },
-    {
-     "unit": "Unit 2",
-     "vehicle": null,
-     "kind": null,
-     "direction": "Westbound",
-     "action": "Going straight ahead"
-    }
-   ],
-   "narrative": [
-    "Driver of vehicle #1 was on W Centre Ave. She attempted to turn left onto Shaver Rd following another vehicle not realizing the traffic light had turned red. Driver #1 turned in front of vehicle #2 causing the accident. [[redacted]]"
-   ],
-   "diagram": {
-    "src": "static/images/reports/portage.webp",
-    "width": 500,
-    "height": 500
-   },
-   "match": "mismatch",
-   "reenacted": "Rear-end in the same lane",
-   "match_note": "The reconstruction re-enacts a different crash: a same-lane rear-end with both vehicles westbound on Unit 2's path, not the report's left-turn crash."
   }
  ]
 }

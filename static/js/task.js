@@ -60,7 +60,7 @@
   const okSrc = u => typeof u === 'string' && /^static\/[\w./-]+$/.test(u);
   const shortDate = d => str(d).replace(/^(\w{3})\w*\s/, '$1 ');
   const vehLabel = v => (v === 'a' ? 'Vehicle A' : v === 'b' ? 'Vehicle B' : null);
-  const lower1 = s => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+  const lower1 = s => (s && !/^[A-Z]{2,}\b/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);   // keeps acronyms (SUV)
   const FORM = { police: 'Traffic crash report', av: 'Automated vehicle crash report' };
 
   // narrative text: "[[redacted]]" becomes a redaction bar
@@ -91,14 +91,14 @@
     return big ? el('div', { class: 'tk-diag none', text: 'This report has no diagram.' }) : null;
   }
 
-  // ---------------- the paper sheet, small (front of the stack) or large (dialog) ----------------
+  // ---------------- the paper sheet, small (an open entry of the stack) or large (dialog) ----------------
   function sheet(r, big) {
     const s = el('div', { class: 'tk-sheet ' + (big ? 'big' : 'mini') });
     s.append(el('div', { class: 'tk-sh-head' }, [
       el('span', { text: FORM[r.form] || FORM.police }),
       el('span', { class: 'tk-no' }, ['No. ', el('span', { class: 'tk-bar', role: 'img', 'aria-label': 'number withheld' })]),
     ]));
-    s.append(el('div', { class: 'tk-sh-title' }, [el(big ? 'h3' : 'b', { class: 'tk-city', text: r.name }), el('span', { text: str(r.date) })]));
+    if (big) s.append(el('div', { class: 'tk-sh-title' }, [el('h3', { class: 'tk-city', text: r.name }), el('span', { text: str(r.date) })]));
     const roads = Array.isArray(r.roads) ? r.roads.join(' × ') : '';
     if (big) {
       s.append(el('div', { class: 'tk-fields' }, [
@@ -121,9 +121,10 @@
       ]));
       s.append(el('p', { class: 'tk-foot', text: 'Shown for illustration. Report number, coordinates, personal and injury details are withheld.' }));
     } else {
+      // location and crash type are on the entry's strip above
       const fields = el('div', { class: 'tk-fields' }, [
-        field('Location', roads, 'w2'), field('Crash type', r.crash_type),
-        field('Conditions', [r.light, r.surface].filter(Boolean).join(', ')),
+        field('Light', r.light), field('Weather, road', [r.weather, r.surface && lower1(r.surface)].filter(Boolean).join(', ')),
+        field('Traffic control', r.traffic_control),
       ]);
       const dg = diagram(r, false);
       s.append(el('div', { class: 'tk-mini' + (dg ? '' : ' nodiag') }, [fields, dg, narrative(r.narrative, 'tk-narr')]));
@@ -143,16 +144,17 @@
     return fact(dot, label, [u.direction, lower1(u.action)].filter(Boolean).join(' · '), sub);
   }
   const ico = name => el('span', { class: 'tk-ico', 'aria-hidden': 'true' }, icon(name));
-  function renderCard(r, fallbackName) {
-    card.replaceChildren();
+  function renderCard(r, fallbackName, target) {
+    const box = target || card;
+    box.replaceChildren();
     if (!r) {
-      card.append(el('dl', { class: 'tk-facts' }, [fact(ico('pin'), 'Where', fallbackName || 'Unknown')]),
+      box.append(el('dl', { class: 'tk-facts' }, [fact(ico('pin'), 'Where', fallbackName || 'Unknown')]),
         el('p', { class: 'tk-match none', text: 'There is no crash report for this scene.' }));
       return;
     }
     const units = Array.isArray(r.units) ? r.units : [];
     const cond = [r.light, r.surface && lower1(r.surface) + ' road', r.traffic_control && (r.traffic_control === 'None' ? 'no traffic control' : lower1(r.traffic_control))].filter(Boolean).join(' · ');
-    card.append(el('dl', { class: 'tk-facts' }, [
+    box.append(el('dl', { class: 'tk-facts' }, [
       fact(ico('pin'), 'Where', r.name, Array.isArray(r.roads) ? r.roads.join(' × ') : ''),
       fact(ico('crash'), 'Crash', r.crash_type, r.date),
       ...units.map(unitFact),
@@ -160,25 +162,40 @@
     ]));
     const m = r.match;
     if (m === 'consistent') {
-      card.append(el('p', { class: 'tk-match ok' }, [icon('check'), el('span', { text: 'Re-enacted as reported.' })]));
+      box.append(el('p', { class: 'tk-match ok' }, [icon('check'), el('span', { text: 'Re-enacted as reported.' })]));
     } else if (m === 'partial' || m === 'mismatch') {
-      card.append(el('p', { class: 'tk-match ' + m }, [icon('warn'), el('span', null, [
+      box.append(el('p', { class: 'tk-match ' + m }, [icon('warn'), el('span', null, [
         el('b', { text: (m === 'partial' ? 'Partly re-enacted: ' : 'Re-enacted differently: ') }),
         str(r.match_note),
       ])]));
     }
   }
 
-  // ---------------- the stack ----------------
-  let pile = null, front = null, noRepRow = null;
+  // ---------------- the stack: one entry per report; the selected one opens in place into its sheet ----------------
+  // Each entry is a paper strip (city, month and year, crash type and roads) with a drawer under it holding the small
+  // sheet. Opening an entry expands its drawer and collapses the previous one, so the entries below slide down. The pile
+  // keeps the height of its tallest state, so the card and the viewer beside and below it never move.
+  let pile = null;
+  const entries = Object.create(null);   // slug -> {ent, tab, drawer, inner}
   function buildPicker() {
     pile = el('div', { class: 'tk-pile', role: 'group', 'aria-label': 'Crash reports' });
-    reports.forEach((r, i) => {
-      const b = el('button', { class: 'tk-tab', type: 'button', 'data-slug': r.slug, 'aria-pressed': 'false',
-        'aria-label': r.name + ', ' + r.date + ' report', style: '--i:' + i });
-      b.append(el('span', { class: 'tk-tab-c', text: r.name }), el('span', { class: 'tk-tab-d', text: shortDate(r.date) }));
-      b.addEventListener('click', () => select(r.slug, true));
-      pile.append(b);
+    reports.forEach(r => {
+      const id = 'tk-' + r.slug.replace(/[^\w-]/g, '');
+      const ent = el('div', { class: 'tk-ent', 'data-slug': r.slug });
+      const tab = el('button', { class: 'tk-tab', type: 'button', id: id + '-t', 'aria-expanded': 'false', 'aria-controls': id + '-d' }, [
+        el('span', { class: 'tk-tab-1' }, [el('span', { class: 'tk-tab-c', text: r.name }), el('span', { class: 'tk-tab-d', text: str(r.date) })]),
+        el('span', { class: 'tk-tab-2', text: [r.crash_type, Array.isArray(r.roads) ? r.roads.join(' × ') : ''].filter(Boolean).join(' · ') }),
+      ]);
+      tab.addEventListener('click', () => { if (current === r.slug) openReport(r); else select(r.slug, true); });
+      const open = el('button', { class: 'tk-open', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': 'Open the full ' + r.name + ', ' + r.date + ' report' },
+        el('span', { class: 'tk-open-pill' }, [icon('open'), 'Open report']));
+      open.addEventListener('click', () => openReport(r));
+      const inner = el('div', { class: 'tk-drawer-in' }, [sheet(r, false), open]);
+      const drawer = el('div', { class: 'tk-drawer', id: id + '-d', role: 'region', 'aria-labelledby': id + '-t' }, inner);
+      ent.append(tab, drawer);
+      pile.append(ent);
+      entries[r.slug] = { ent, tab, drawer, inner };
+      inner.querySelectorAll('img').forEach(im => im.addEventListener('load', reserve));
     });
     // arrow keys move along the stack
     pile.addEventListener('keydown', e => {
@@ -193,43 +210,58 @@
       if (j == null) return;
       e.preventDefault(); tabs[j].focus();
     });
-    front = el('div', { class: 'tk-front' });
-    noRepRow = el('div', { class: 'tk-norep', hidden: true });
-    pick.replaceChildren(pile, front, noRepRow);
+    pick.replaceChildren(pile);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(reserve).observe(pick);
   }
 
-  function renderFront(r, name, animate) {
-    front.replaceChildren();
-    if (r) {
-      const sh = sheet(r, false);
-      const open = el('button', { class: 'tk-open', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': 'Open the ' + r.name + ', ' + r.date + ' report' },
-        el('span', { class: 'tk-open-pill' }, [icon('open'), 'Open report']));
-      open.addEventListener('click', () => openReport(r));
-      front.append(sh, open);
-    } else {
-      front.append(el('div', { class: 'tk-sheet mini empty' }, [
-        el('div', { class: 'tk-sh-head' }, el('span', { text: 'No crash report' })),
-        el('p', { text: (name || 'This scene') + ': there is no police report for this crash in our data, so there is no report sheet to show.' }),
-      ]));
+  function setOpen(slug) {
+    for (const s in entries) {
+      const x = entries[s], on = s === slug;
+      x.ent.classList.toggle('open', on);
+      x.tab.setAttribute('aria-expanded', String(on));
+      x.tab.setAttribute('aria-label', bySlug[s].name + ', ' + bySlug[s].date + (on ? ': open the full report' : ''));
+      if (on) { x.drawer.removeAttribute('inert'); x.drawer.removeAttribute('aria-hidden'); }
+      else { x.drawer.setAttribute('inert', ''); x.drawer.setAttribute('aria-hidden', 'true'); }
     }
-    if (animate && !reduce) {
-      front.classList.remove('pull'); void front.offsetWidth; front.classList.add('pull');
-    }
+    reserve();
   }
 
-  // scenes the viewer has but no report covers
-  function renderNoReport() {
-    if (!noRepRow || !viewerScenes) return;
-    const extra = viewerScenes.filter(s => !bySlug[s.slug]);
-    noRepRow.replaceChildren();
-    noRepRow.hidden = !extra.length;
-    if (!extra.length) return;
-    noRepRow.append(el('span', { class: 'tk-norep-l', text: 'Scenes without a report' }));
-    for (const s of extra) {
-      const b = el('button', { class: 'chip', type: 'button', 'data-slug': s.slug, 'aria-pressed': String(s.slug === current), text: s.name });
-      b.addEventListener('click', () => select(s.slug, true));
-      noRepRow.append(b);
-    }
+  // reserve the height of the tallest open state (measured independently of any running transition)
+  let reserveQueued = false;
+  function reserve() {
+    if (reserveQueued || !pile) return;
+    reserveQueued = true;
+    requestAnimationFrame(() => {
+      reserveQueued = false;
+      // pile: strips + the tallest drawer + the gap that opens under an open entry that is not the last one
+      const cs = getComputedStyle(pile);
+      const gap = (parseFloat(cs.getPropertyValue('--tk-gap')) || 0) + (parseFloat(cs.getPropertyValue('--tk-overlap')) || 0);
+      const list = Object.keys(entries);
+      let drawers = 0, tallest = 0;
+      list.forEach((s, i) => {
+        drawers += entries[s].drawer.getBoundingClientRect().height;
+        tallest = Math.max(tallest, entries[s].inner.scrollHeight + (i < list.length - 1 ? gap : 0));
+      });
+      // the gap actually present right now (margins may be mid-transition)
+      let gapNow = 0;
+      list.forEach((s, i) => { if (i) gapNow += (parseFloat(getComputedStyle(entries[s].ent).marginTop) || 0) + (parseFloat(cs.getPropertyValue('--tk-overlap')) || 0); });
+      pile.style.minHeight = Math.ceil(pileContent() - drawers - gapNow + tallest) + 'px';
+      // key-facts card: the height of its tallest content, measured in a hidden twin of the same width
+      const twin = el('div', { class: 'tk-card', 'aria-hidden': 'true', style: 'position:absolute;left:0;top:0;visibility:hidden;width:' + card.getBoundingClientRect().width + 'px' });
+      card.parentNode.append(twin);
+      let ch = 0;
+      for (const r of reports) { renderCard(r, r.name, twin); ch = Math.max(ch, twin.getBoundingClientRect().height); }
+      twin.remove();
+      card.style.minHeight = Math.ceil(ch) + 'px';
+    });
+  }
+  // height of the pile's content (not its reserved min-height)
+  function pileContent() {
+    const kids = pile.children;
+    if (!kids.length) return 0;
+    const top = kids[0].getBoundingClientRect().top, last = kids[kids.length - 1].getBoundingClientRect();
+    const cs = getComputedStyle(kids[kids.length - 1]);
+    return last.bottom - top + Math.max(0, parseFloat(cs.marginBottom) || 0) + (parseFloat(getComputedStyle(pile).paddingTop) || 0) + (parseFloat(getComputedStyle(pile).paddingBottom) || 0);
   }
 
   function nameOf(slug) {
@@ -244,9 +276,8 @@
     const changed = slug !== current;
     current = slug;
     const r = bySlug[slug] || null;
-    if (pile) for (const b of pile.children) b.setAttribute('aria-pressed', String(b.dataset.slug === slug));
-    if (noRepRow) for (const b of noRepRow.querySelectorAll('.chip')) b.setAttribute('aria-pressed', String(b.dataset.slug === slug));
-    if (changed || !front.firstChild) { renderFront(r, nameOf(slug), fromUser && changed); renderCard(r, nameOf(slug)); }
+    if (pile && changed) setOpen(r ? slug : null);
+    if (changed || !card.firstChild) renderCard(r, nameOf(slug));
     if (now) now.textContent = nameOf(slug);
     if (fromUser) { synced = false; retries = 0; }
     viewerSelect(slug);
@@ -287,7 +318,6 @@
     viewerScenes = scenes;
     if (!loaded) return;                        // start() finishes the link
     if (!reports.length) return fallbackChips();
-    renderNoReport();
     viewerSelect(current);
   }
   function onViewerScene(slug) {
@@ -337,7 +367,6 @@
         mo.disconnect();
         if (!reports.length) return;
         viewerScenes = [...chips.querySelectorAll('[data-slug]')].map(b => ({ slug: b.dataset.slug, name: b.textContent }));
-        renderNoReport();
         viewerSelect(current);
       }
     });
@@ -392,7 +421,9 @@
     buildPicker();
     const def = data && typeof data.default === 'string' && bySlug[data.default] ? data.default : reports[0].slug;
     select(def, false);
-    if (viewerScenes) { renderNoReport(); viewerSelect(current); }
+    // transitions only after the first state is on screen
+    if (!reduce) requestAnimationFrame(() => requestAnimationFrame(() => pile.classList.add('anim')));
+    if (viewerScenes) viewerSelect(current);
     hookViewer();
   }
   // the viewer may have finished before this script ran
