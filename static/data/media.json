@@ -5,8 +5,8 @@
     "poster": "static/images/posters/hero.jpg",
     "width": 1920,
     "height": 1080,
-    "duration": 56.1,
-    "alt": "Explainer in three parts. A written automated-vehicle crash report from Los Angeles (text only, no footage) yields the location, the two vehicles, how each was moving and where they touched: the SUV behind strikes the automated vehicle's rear left. Street View photos of the street, parked cars included, plus generated views from car height are rebuilt as a 3D street. Two cars drop onto their planned paths and re-enact the last 6 seconds before contact, also seen from each car's six cameras: a 4D digital twin of the crash."
+    "duration": 48.5,
+    "alt": "Explainer in three parts. A written automated-vehicle crash report from Los Angeles (text only, no footage) yields the location, the two vehicles, how each was moving and where they touched: the SUV behind strikes the automated vehicle's rear left. Street View photos queried at points along the two paths, plus views generated at car height, are rebuilt as a 3D street. Two cars drop onto their planned paths and re-enact the last 3.2 seconds before contact, also seen from each car's six cameras: a 4D digital twin of the crash."
   },
   "crashes": [
     {
